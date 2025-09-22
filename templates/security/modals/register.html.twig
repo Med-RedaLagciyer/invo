@@ -1,0 +1,140 @@
+<div class="modal fade" id="registerModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-slideout" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title align-right" id="exampleModalLabel">Créer un compte</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body" id="registerBody">
+                <form id="register" method="POST" class="mt-4">
+                          <div class="space-y">
+                            <div>
+                                <div style="margin: 10px 0;" class="hr-text">Informations de compte</div>
+                            </div>
+                            <div class="row row-cols-3 g-4">
+                              <div style="margin-top: 10px;">
+                                <label class="form-label" style="margin-bottom: 0;"> E-mail </label>
+                                <div class="input-group">
+                                    <span class="input-group-text" id="basic-addon1">
+                                        <svg class="icon icon-xs text-gray-600" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                                        </svg>
+                                    </span>
+                                    <input type="email" name="email" class="form-control" placeholder="example@gmail.com" id="email" autofocus required>
+                                </div>
+                              </div>
+                              <div style="margin-top: 10px;">
+                                <label for="password">Mot de passe</label>
+                                <div class="input-group">
+                                    <span class="input-group-text" id="basic-addon2">
+                                        <svg class="icon icon-xs text-gray-600" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </span>
+                                    <input type="password" name="password" placeholder="Mot de passe" class="form-control" id="password" required>
+                                </div>
+                              </div>
+                              <div style="margin-top: 10px;">
+                                <label class="form-label" style="margin-bottom: 0;">Confirmer Mot de passe </label>
+                                <div class="input-group">
+                                    <span class="input-group-text" id="basic-addon2">
+                                        <svg class="icon icon-xs text-gray-600" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </span>
+                                    <input type="password" name="confirm_password" placeholder="Confirm Password" class="form-control" id="confirm_password" required>
+                                </div>
+                              </div>
+                            </div>
+                            <div>
+                                <div style="margin: 10px 0;" class="hr-text">Informations personnelles</div>
+                            </div>
+                            <div class="row row-cols-2 g-4">
+                              <div style="margin-top: 10px;">
+                                <label class="form-label" style="margin-bottom: 0;"> Nom </label>
+                                <input type="text" name="nom" id="nom" placeholder="Nom" class="form-control">
+                              </div>
+                              <div style="margin-top: 10px;">
+                                <label class="form-label" style="margin-bottom: 0;"> Prénom </label>
+                                <input type="text" name="prenom" id="prenom" placeholder="Prénom" class="form-control">
+                              </div>
+                              <div style="margin-top: 10px;">
+                                <label class="form-label" style="margin-bottom: 0;"> Genre </label>
+                                <div>
+                                  <select name="Genre" id="Genre" class="form-select">
+                                    <option value="1">Femme</option>
+                                    <option value="2">Home</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div style="margin-top: 10px;">
+                                <label class="form-label" style="margin-bottom: 0;"> Date de naissance </label>
+                                <div>
+                                    <input name="dateNaissance" id="dateNaissance" class="form-control" placeholder="Select a date" type="date" value="{{ "now"|date_modify("-18 years")|date("Y-m-d") }}" max="{{ 'now'|date_modify('-18 years')|date('Y-m-d') }}">
+                                </div>
+                              </div>
+                              <div style="margin-top: 10px;">
+                                <label class="form-label" style="margin-bottom: 0;"> Cin </label>
+                                <input type="text" name="cin" id="cin" placeholder="CIN" class="form-control">
+                              </div>
+                              <div style="margin-top: 10px;">
+                                <label class="form-label" style="margin-bottom: 0;"> Tél </label>
+                                <input type="tel" id="tel" name="tel" class="tel form-control" placeholder="Enter phone number" required>
+                              </div>
+                                <div style="margin-top: 10px;">
+                                    <label class="form-label" style="margin-bottom: 0;"> Adresse </label>
+                                    <textarea name="adresse" id="adresse" class="form-control" rows="3" placeholder="Adresse"></textarea>
+                                </div>
+                              <div style="margin-top: 10px;">
+                                <label class="form-label" style="margin-bottom: 0;"> Photo ou selfie</label>
+                                <div>
+                                  <input type="file" name="photo" id="photo" class="filepond" />
+                                </div>
+                              </div>
+                              {# <div style="margin-top: 10px;">
+                                <div id="previewDiv" style="padding-top: 25px;width:100px;height: 97px;overflow: hidden;">
+
+                                </div>
+                              </div> #}
+                            </div>
+
+                            <div>
+                                <div style="margin: 10px 0;" class="hr-text">Informations Joueur(se)</div>
+                            </div>
+
+                            <div class="row row-cols-2 g-4">
+                              <div style="margin-top: 10px;">
+                                <label class="form-label" style="margin-bottom: 0;"> Position </label>
+                                <div>
+                                  <select name="position" id="position" class="form-select">
+                                    <option value="1">Joueur(se)</option>
+                                    <option value="2">Gardien(e)</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div style="margin-top: 10px;">
+                                <label class="form-label" style="margin-bottom: 0;"> Niveau de jeu </label>
+                                <div>
+                                  <select name="niveauJeu" id="niveauJeu" class="form-select">
+                                    <option value="1">Bas</option>
+                                    <option value="2">Moyen</option>
+                                    <option value="2">Avancée</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+
+                            <br>
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary ajouterRdvBtn" style="float:right;">
+                                    S’inscrire
+                                </button>
+                            </div>
+                          </div>
+                        </form>
+
+			</div>
+		</div>
+	</div>
+</div>

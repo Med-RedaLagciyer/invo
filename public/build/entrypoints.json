@@ -1,0 +1,44 @@
+{
+  "entrypoints": {
+    "app": {
+      "js": [
+        "/build/runtime.fc46f4c3.js",
+        "/build/2.593bb33b.js",
+        "/build/580.25388bd3.js",
+        "/build/app.c7590298.js"
+      ],
+      "css": [
+        "/build/580.a37e606f.css",
+        "/build/app.e33fa6ef.css"
+      ]
+    },
+    "login": {
+      "js": [
+        "/build/runtime.fc46f4c3.js",
+        "/build/2.593bb33b.js",
+        "/build/login.badd5ef1.js"
+      ]
+    },
+    "security_register": {
+      "js": [
+        "/build/runtime.fc46f4c3.js",
+        "/build/2.593bb33b.js",
+        "/build/security_register.d1bbeca2.js"
+      ]
+    },
+    "admin_users": {
+      "js": [
+        "/build/runtime.fc46f4c3.js",
+        "/build/2.593bb33b.js",
+        "/build/admin_users.2a43ba24.js"
+      ]
+    },
+    "admin_players": {
+      "js": [
+        "/build/runtime.fc46f4c3.js",
+        "/build/2.593bb33b.js",
+        "/build/admin_players.7a8ca73a.js"
+      ]
+    }
+  }
+}
